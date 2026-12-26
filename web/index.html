@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buscador Convocatorias</title>
+<meta name="description" content="Convocatorias y empleo de dibujo, pintura, escultura e historia del arte">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Convocatorias">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icono-180.png?2">
+<link rel="icon" href="icono-192.png?2">
+<link rel="manifest" href="app.webmanifest">
+<style>
+:root{--fondo:#FFFFFF;--papel:#FFFFFF;--gris:#F3F4F1;--tinta:#1D2420;--suave:#5F6862;--linea:#D8DBD3;--marca:#1F5E4E;--marcasuave:#DCEBE5;--sobremarca:#FFFFFF;
+--rojo:#B23A2E;--rojosuave:#F5DEDA;--ambar:#7F560F;--ambarsuave:#F3E7D0;--verde:#1F5E4E;--verdesuave:#DCEBE5;
+--c-secundaria:#2C62E0;--c-artes:#E5352B;--c-talleres:#2AA65E;--c-museos:#8E4F72;--c-colegios:#EDB51A;
+font-family:Arial,Helvetica,sans-serif;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--fondo);color:var(--tinta);line-height:1.42;font-size:17px;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+[hidden]{display:none!important}
+.caja{max-width:640px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:12px;margin:4px 0 18px}
+header img{width:60px;height:60px;border-radius:14px;border:1px solid var(--linea)}
+h1{font-size:25px;line-height:1.1;letter-spacing:-.015em;font-weight:700;text-wrap:balance}
+.zona{display:grid;grid-template-columns:1fr 1fr;background:#E9EBE6;border-radius:14px;padding:3px;margin-bottom:12px}
+.zona button{border:0;background:none;border-radius:11px;min-height:44px;font-weight:700;color:var(--suave)}
+.zona button[aria-pressed=true]{background:var(--papel);color:var(--tinta)}
+#buscar{width:100%;min-height:58px;border:0;border-radius:16px;background:var(--marca);color:var(--sobremarca);font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px}
+#buscar:active{transform:scale(.985)}
+#buscar[aria-busy=true]{opacity:.85}
+#buscar svg{width:22px;height:22px}
+[aria-busy=true] .lupa{animation:mira 1s ease-in-out infinite alternate}
+@keyframes mira{from{transform:translate(-3px,1px) rotate(-10deg)}to{transform:translate(3px,-1px) rotate(12deg)}}
+#estado{font-size:15px;color:var(--suave);margin:10px 2px 0;min-height:22px}
+#estado.mal{color:var(--rojo)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:16px -16px 0;padding:2px 16px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;display:flex;align-items:center;gap:7px;border:1.5px solid var(--linea);background:var(--papel);border-radius:99px;min-height:44px;padding:0 14px;font-size:15px;font-weight:700}
+.chips button[aria-pressed=true]{border-color:var(--marca);background:var(--marca);color:#fff}
+.punto{width:11px;height:11px;border-radius:50%;background:var(--c)}
+.afines{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:12px 2px 0;font-size:15px;min-height:44px;cursor:pointer}
+.afines small{display:block;color:var(--suave);font-size:14px}
+.afines input{appearance:none;flex:none;width:50px;height:30px;border-radius:99px;background:#A9B0AA;position:relative;transition:background .15s;cursor:pointer}
+.afines input::after{content:"";position:absolute;width:26px;height:26px;left:2px;top:2px;border-radius:50%;background:#fff;transition:transform .15s}
+.afines input:checked{background:var(--marca)}.afines input:checked::after{transform:translateX(20px)}
+h2{font-size:19px;font-weight:700;margin:26px 2px 10px}
+h2 span{color:var(--suave);font-weight:400}
+.ficha{background:var(--papel);border:1px solid var(--linea);border-radius:18px;padding:15px 16px 8px;margin-bottom:12px}
+.arriba{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--suave);font-weight:700;margin-bottom:6px}
+.nuevo{margin-left:auto;background:var(--marcasuave);color:var(--marca);border-radius:99px;padding:2px 10px;font-weight:700}
+.ficha h3{font-size:18px;line-height:1.28;font-weight:700;overflow-wrap:anywhere}
+.quien{color:var(--suave);font-size:15.5px;margin-top:4px;overflow-wrap:anywhere}
+.plazo{display:inline-block;margin-top:10px;border-radius:9px;padding:5px 10px;font-size:15px;font-weight:700;background:var(--verdesuave);color:var(--verde)}
+.plazo.ya{background:var(--rojosuave);color:var(--rojo)}.plazo.pronto,.plazo.duda{background:var(--ambarsuave);color:var(--ambar)}
+.plazo.gris{background:var(--gris);color:var(--suave)}
+.aviso{font-size:15px;margin-top:9px;color:var(--suave)}
+details{margin-top:8px;font-size:15px}
+summary{color:var(--marca);font-weight:700;min-height:36px;display:flex;align-items:center;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+details p{margin:2px 0 8px;overflow-wrap:anywhere}
+.pie{display:flex;gap:4px;border-top:1px solid var(--linea);margin-top:8px;padding-top:6px;align-items:center}
+.pie button,.pie a{border:0;background:none;min-height:44px;padding:0 10px;font-size:15px;font-weight:700;color:var(--suave);display:flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap}
+.pie a{color:var(--marca);margin-right:auto;padding-left:0}
+.pie svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.pie .si{color:#D9A200}.pie .si svg{fill:currentColor}
+.vacio{text-align:center;color:var(--suave);padding:34px 18px}
+.vacio b{display:block;color:var(--tinta);font-size:18px;margin-bottom:4px}
+.enlaces a,.fuentes li{display:block;background:var(--papel);border:1px solid var(--linea);border-radius:14px;padding:12px 14px;margin-bottom:8px;color:var(--tinta);text-decoration:none;font-weight:700}
+.enlaces small,.fuentes small{display:block;font-weight:400;color:var(--suave);font-size:14.5px}
+.fuentes ul{list-style:none;padding:0}
+.fuentes .mal small{color:var(--rojo)}
+.texto{color:var(--suave);font-size:15.5px;margin:0 2px 12px}
+.instala{background:var(--marcasuave);border-radius:16px;padding:14px 16px;margin-bottom:16px;font-size:15.5px}
+.instala b{display:block;margin-bottom:3px}
+.instala button{border:0;background:none;color:var(--marca);font-weight:700;min-height:44px;padding:0}
+nav{position:fixed;inset:auto 0 0;background:var(--papel);border-top:1px solid var(--linea);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav div{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
+nav button{border:0;background:none;min-height:60px;font-size:13.5px;font-weight:700;color:var(--suave);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav [aria-current=page]{color:var(--marca)}
+#toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--tinta);color:var(--fondo);border-radius:14px;padding:6px 8px 6px 16px;display:flex;align-items:center;gap:6px;z-index:9;font-size:15px;width:max-content;max-width:calc(100vw - 32px)}
+#toast button{border:0;background:none;font-weight:700;min-height:40px;padding:0 10px;text-decoration:underline}
+:focus-visible{outline:3px solid var(--marca);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="caja">
+  <header><img src="icono-192.png?2" alt="" width="60" height="60"><h1>Buscador Convocatorias</h1></header>
+
+  <main id="v-buscar">
+    <div class="instala" id="instala" hidden><b>Ponla en tu pantalla de inicio</b>En Safari, toca el botón Compartir y elige «Añadir a pantalla de inicio».<br><button id="noinstala">Entendido</button></div>
+    <div class="zona" role="group" aria-label="Zona"><button data-zona="todo">Toda España</button><button data-zona="madrid">Solo Madrid</button></div>
+    <button id="buscar"><svg class="lupa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Buscar convocatorias</span></button>
+    <p id="estado" role="status"></p>
+    <div class="chips" id="chips" role="group" aria-label="Tipo de plaza"></div>
+    <label class="afines"><span>Ver también puestos afines<small>Museos, gestión cultural, Geografía e Historia…</small></span><input type="checkbox" id="afines" role="switch"></label>
+    <div id="lista"></div>
+  </main>
+
+  <main id="v-guardadas" hidden><div id="guardadas"></div><div id="descartadas"></div></main>
+
+  <main id="v-mas" hidden>
+    <h2>Míralas tú también</h2>
+    <p class="texto">Los colegios concertados no publican en los boletines, y muchos talleres los contratan empresas. Por eso conviene mirar también estas webs.</p>
+    <div class="enlaces" id="enlaces"></div>
+    <h2>Dónde busca la app</h2>
+    <div class="fuentes"><ul id="fuentes"></ul></div>
+    <p class="texto">Las fechas con «aprox.» están calculadas contando los días del anuncio. Confírmalas siempre en la convocatoria oficial.</p>
+  </main>
+</div>
+
+<nav aria-label="Secciones"><div>
+  <button data-vista="buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>Buscar</button>
+  <button data-vista="guardadas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.8 6.2.8-4.6 4.3 1.2 6.3L12 17.100l-5.600 3.100 1.200-6.300L3 9.600l6.200-.8Z"/></svg>Guardadas</button>
+  <button data-vista="mas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>Más sitios</button>
+</div></nav>
+<div id="toast" role="status" hidden></div>
+
+<script>
+"use strict";
+const CLAVE = "buscador-convocatorias-v1";
+const CATS = {secundaria:"Secundaria", artes:"Escuelas de arte", talleres:"Talleres y cultura", colegios:"Colegios", museos:"Museos y patrimonio"};
+const ENLACES = [
+  ["Colejobs · Madrid","Ofertas de colegios concertados y privados","https://www.colejobs.es/ofertas-de-empleo/madrid/"],
+  ["InfoJobs · profesor de arte","Colegios, academias y talleres","https://www.infojobs.net/ofertas-trabajo/profesor-de-arte"],
+  ["Grupo GSD","Cooperativa con muchos colegios concertados en Madrid","https://www.gsdeducacion.com/"],
+  ["FUHEM","Colegios concertados en Madrid","https://www.fuhem.es/"],
+  ["Escuelas Católicas","Busca los colegios de tu zona y envía el currículum","https://www.escuelascatolicas.es/"],
+  ["Empleo público del Estado","Buscador oficial de todas las administraciones: escribe «dibujo»","https://administracion.gob.es/empleopublico/resultados-empleo"],
+  ["Comunidad de Madrid · Empleo","Oposiciones, bolsas y listas de interinos","https://www.comunidad.madrid/empleo"],
+];
+const $ = s => document.querySelector(s);
+const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const enlace = u => /^https?:\/\//i.test(u) ? esc(u) : "#";
+
+let S = {zona:"todo", cat:"", afines:true, guardadas:{}, descartadas:{}, vistos:{}, datos:null, instala:true};
+try { S = {...S, ...JSON.parse(localStorage.getItem(CLAVE) || "{}")}; } catch {}
+const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(S)); } catch {} };
+let nuevos = new Set(), vista = "buscar", ocupada = false;
+
+const DIA = 864e5;
+const aFecha = iso => { const [a,m,d] = iso.split("-").map(Number); return new Date(a, m-1, d); };
+const dias = iso => { const h = new Date(); h.setHours(0,0,0,0); return Math.round((aFecha(iso) - h) / DIA); };
+const bonita = iso => { const f = aFecha(iso); return f.toLocaleDateString("es-ES", {day:"numeric", month:"short", ...(f.getFullYear() !== new Date().getFullYear() && {year:"numeric"})}).replace(".", ""); };
+
+function plazo(i) {
+  if (i.cierre) {
+    const n = dias(i.cierre), ap = i.exacto ? "" : " aprox.";
+    if (n < 0) return ["gris", "Plazo cerrado"];
+    if (n === 0) return ["ya", "Cierra hoy" + ap];
+    if (n === 1) return ["ya", "Cierra mañana" + ap];
+    return [n <= 5 ? "ya" : n <= 12 ? "pronto" : "", `Quedan ${n} días · hasta el ${bonita(i.cierre)}${ap}`];
+  }
+  if (i.prevista) return ["gris", "Prevista: aún sin plazo"];
+  if (i.pendienteBoe) return ["duda", "El plazo empieza al salir en el BOE"];
+  if (i.abierta) return ["", "Oferta activa"];
+  return ["duda", "Mira el plazo en el anuncio"];
+}
+function grupo(i) {
+  if (i.cierre) return dias(i.cierre) <= 7 ? 0 : 1;
+  if (i.abierta) return 1;
+  return i.prevista ? 3 : 2;
+}
+const GRUPOS = ["Cierran pronto", "Con plazo abierto", "Por confirmar", "Previstas"];
+
+function ficha(i, donde) {
+  const [cl, tx] = plazo(i), g = S.guardadas[i.id];
+  const quien = [i.entidad, i.lugar && !(i.entidad || "").toLowerCase().includes(i.lugar.toLowerCase()) ? i.lugar : ""].filter(Boolean).join(" · ");
+  const avisos = [i.nota, i.lengua ? `Puede pedir que acredites ${i.lengua}.` : "", i.pendienteBoe && i.publicado && dias(i.publicado) < -30 ? "Salió hace tiempo: comprueba si el BOE ya la publicó." : ""].filter(Boolean);
+  const masInfo = [i.resumen && i.resumen !== i.titulo ? `<p>${esc(i.resumen)}</p>` : "", i.plazo ? `<p><b>Plazo:</b> ${esc(i.plazo)}</p>` : "",
+    `<p>${i.publicado ? "Publicado el " + bonita(i.publicado) + " · " : ""}${esc(i.origen || i.fuente)}</p>`].join("");
+  return `<article class="ficha"><div class="arriba" style="--c:var(--c-${esc(i.categoria)})"><span class="punto"></span>${esc(CATS[i.categoria] || "")}${nuevos.has(i.id) ? '<span class="nuevo">Nueva</span>' : ""}</div>
+<h3>${esc(i.titulo)}</h3>${quien ? `<p class="quien">${esc(quien)}</p>` : ""}<span class="plazo ${cl}">${esc(tx)}</span>
+${avisos.length ? `<p class="aviso">${avisos.map(esc).join(" ")}</p>` : ""}
+<details><summary>Más detalles</summary>${masInfo}</details>
+<div class="pie"><a href="${enlace(i.url)}" target="_blank" rel="noopener">Ver anuncio</a>${donde === "descartadas"
+    ? `<button data-recupera="${esc(i.id)}">Recuperar</button>`
+    : `${donde === "guardadas" ? "" : `<button data-descarta="${esc(i.id)}">No me interesa</button>`}<button data-guarda="${esc(i.id)}" class="${g ? "si" : ""}" aria-pressed="${!!g}" aria-label="${g ? "Quitar de guardadas" : "Guardar"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.800 6.200.8-4.600 4.300 1.200 6.300L12 17.100l-5.600 3.100 1.200-6.300L3 9.600l6.200-.8Z"/></svg></button>`}</div></article>`;
+}
+
+function pinta() {
+  document.querySelectorAll("[data-zona]").forEach(b => b.setAttribute("aria-pressed", b.dataset.zona === S.zona));
+  document.querySelectorAll("[data-vista]").forEach(b => b.dataset.vista === vista ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+  for (const v of ["buscar", "guardadas", "mas"]) $("#v-" + v).hidden = v !== vista;
+  $("#afines").checked = S.afines;
+  const todos = (S.datos?.items || []).filter(i => !S.descartadas[i.id] && !(i.cierre && dias(i.cierre) < 0));
+  const zona = todos.filter(i => (S.zona === "todo" || i.madrid) && (S.afines || i.afinidad === "directa"));
+  const cuenta = c => zona.filter(i => !c || i.categoria === c).length;
+  $("#chips").innerHTML = [["", "Todas"], ...Object.entries(CATS)].map(([c, n]) =>
+    `<button data-cat="${c}" aria-pressed="${S.cat === c}">${c ? `<span class="punto" style="--c:var(--c-${c})"></span>` : ""}${n} ${cuenta(c)}</button>`).join("");
+  const ver = zona.filter(i => !S.cat || i.categoria === S.cat);
+  let h = "";
+  GRUPOS.forEach((n, g) => {
+    const l = ver.filter(i => grupo(i) === g).sort((a, b) => (a.cierre || "9").localeCompare(b.cierre || "9") || (b.publicado || "").localeCompare(a.publicado || ""));
+    if (l.length) h += `<h2>${n} <span>${l.length}</span></h2>` + l.map(i => ficha(i)).join("");
+  });
+  if (!h) h = !S.datos ? `<div class="vacio"><b>Aún no has buscado</b>Toca «Buscar convocatorias» para empezar.</div>`
+    : S.zona === "madrid" && todos.length ? `<div class="vacio"><b>Nada en Madrid con estos filtros</b>Prueba con «Toda España» o activa los puestos afines.</div>`
+    : `<div class="vacio"><b>Nada con estos filtros</b>Prueba con «Todas» o vuelve a mirar en unos días.</div>`;
+  $("#lista").innerHTML = h;
+  // las guardadas se actualizan con lo último que se sepa de ellas
+  for (const i of S.datos?.items || []) if (S.guardadas[i.id]) S.guardadas[i.id] = i;
+  const gu = Object.values(S.guardadas).sort((a, b) => (a.cierre || "9").localeCompare(b.cierre || "9")), de = Object.values(S.descartadas);
+  $("#guardadas").innerHTML = `<h2>Guardadas <span>${gu.length}</span></h2>` + (gu.map(i => ficha(i, "guardadas")).join("") || `<div class="vacio"><b>No has guardado ninguna</b>Toca la estrella de una convocatoria para tenerla aquí.</div>`);
+  $("#descartadas").innerHTML = de.length ? `<details><summary>No me interesan (${de.length})</summary>${de.map(i => ficha(i, "descartadas")).join("")}</details>` : "";
+  $("#fuentes").innerHTML = (S.datos?.fuentes || []).map(f => `<li class="${f.ok ? "" : "mal"}">${esc(f.nombre)}<small>${f.ok ? `${f.encontrados} de tu perfil${f.error ? ". " + esc(f.error) : ""}` : "No ha respondido en la última búsqueda"}</small></li>`).join("") || "<li>Aún no has buscado</li>";
+}
+
+function hace() {
+  if (!S.datos) return "";
+  const f = new Date(S.datos.revisado), m = Math.round((Date.now() - f) / 6e4);
+  if (m < 2) return "Actualizado ahora mismo";
+  if (m < 60) return `Actualizado hace ${m} min`;
+  if (f.toDateString() === new Date().toDateString()) return `Actualizado hoy a las ${f.toLocaleTimeString("es-ES", {hour:"2-digit", minute:"2-digit"})}`;
+  return `Actualizado el ${f.toLocaleDateString("es-ES", {weekday:"long", day:"numeric", month:"long"})}`;
+}
+function estado(t, mal) { $("#estado").textContent = t; $("#estado").classList.toggle("mal", !!mal); }
+
+async function buscar() {
+  if (ocupada) return;
+  ocupada = true;
+  const b = $("#buscar"); b.setAttribute("aria-busy", "true"); b.querySelector("span").textContent = "Buscando…";
+  estado("Mirando boletines y webs de empleo…");
+  try {
+    const r = await fetch("resultados.json?t=" + Date.now(), {cache: "no-store"});
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json();
+    if (!Array.isArray(d.items)) throw new Error("formato");
+    const primera = !Object.keys(S.vistos).length;
+    nuevos = new Set(primera ? [] : d.items.filter(i => !S.vistos[i.id]).map(i => i.id));
+    const antes = S.vistos; S.vistos = {};
+    for (const i of d.items) S.vistos[i.id] = 1;
+    for (const k of Object.keys(antes).slice(-600)) S.vistos[k] = 1;
+    S.datos = d; guardar(); pinta();
+    const n = nuevos.size, caidas = d.fuentes.filter(f => !f.ok).length;
+    estado((primera ? `${d.items.length} convocatorias encontradas` : n ? `${n} ${n === 1 ? "nueva" : "nuevas"} desde la última vez` : "No hay nada nuevo desde la última vez") + ". " + hace() + "." + (caidas ? ` ${caidas} ${caidas === 1 ? "web no ha respondido" : "webs no han respondido"}.` : ""));
+  } catch (e) {
+    estado(navigator.onLine === false ? "No tienes conexión. Te enseño lo último que se encontró." : "No se ha podido buscar. Inténtalo otra vez en un momento.", true);
+  }
+  b.removeAttribute("aria-busy"); b.querySelector("span").textContent = "Buscar convocatorias"; ocupada = false;
+}
+
+let reloj;
+function toast(t, deshacer) {
+  const c = $("#toast"); c.innerHTML = `<span>${esc(t)}</span>`;
+  if (deshacer) { const b = document.createElement("button"); b.textContent = "Deshacer"; b.onclick = () => { deshacer(); guardar(); pinta(); c.hidden = true; }; c.append(b); }
+  else c.firstChild.style.padding = "8px 8px 8px 0";
+  c.hidden = false; clearTimeout(reloj); reloj = setTimeout(() => c.hidden = true, 5000);
+}
+const busca = id => (S.datos?.items || []).find(i => i.id === id) || S.guardadas[id] || S.descartadas[id];
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const d = b.dataset;
+  if (b.id === "buscar") return buscar();
+  if (b.id === "noinstala") { S.instala = false; $("#instala").hidden = true; return guardar(); }
+  if (d.zona) S.zona = d.zona;
+  else if (d.cat !== undefined) S.cat = d.cat;
+  else if (d.vista) { vista = d.vista; scrollTo(0, 0); }
+  else if (d.guarda) { const i = busca(d.guarda); if (S.guardadas[i.id]) { delete S.guardadas[i.id]; toast("Quitada de guardadas", () => S.guardadas[i.id] = i); } else { S.guardadas[i.id] = i; toast("Guardada"); } }
+  else if (d.descarta) { const i = busca(d.descarta), g = S.guardadas[i.id]; S.descartadas[i.id] = i; delete S.guardadas[i.id]; toast("No la verás más", () => { delete S.descartadas[i.id]; if (g) S.guardadas[i.id] = g; }); }
+  else if (d.recupera) delete S.descartadas[d.recupera];
+  else return;
+  guardar(); pinta();
+});
+$("#afines").addEventListener("change", e => { S.afines = e.target.checked; guardar(); pinta(); });
+
+$("#enlaces").innerHTML = ENLACES.map(([n, t, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}<small>${t}</small></a>`).join("");
+const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent);
+$("#instala").hidden = !(iphone && !navigator.standalone && S.instala);
+pinta(); estado(S.datos ? hace() + "." : "");
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
