@@ -1,29 +1,34 @@
 {
- "revisado": "2026-12-26T18:07:09+00:00",
+ "revisado": "2026-12-26T18:09:43+00:00",
  "fuentes": [
   {
    "nombre": "BOE",
    "ok": true,
    "url": "https://www.boe.es/",
-   "encontrados": 7
+   "encontrados": 7,
+   "ultimoOk": "2026-12-26T18:09:37+00:00"
   },
   {
    "nombre": "BOCM",
    "ok": true,
    "url": "https://www.bocm.es/",
-   "encontrados": 0
+   "encontrados": 0,
+   "ultimoOk": "2026-12-26T18:09:37+00:00"
   },
   {
    "nombre": "Canal Oposiciones",
    "ok": true,
    "url": "https://www.canaloposiciones.com/ultimas_oposiciones/",
-   "encontrados": 12
+   "encontrados": 12,
+   "ultimoOk": "2026-12-26T18:09:37+00:00"
   },
   {
    "nombre": "Colejobs (colegios)",
    "ok": false,
    "url": "https://www.colejobs.es/ofertas-de-empleo/",
+   "ultimoOk": "2026-12-26T18:07:09+00:00",
    "error": "No ha respondido",
+   "detalle": "HTTPError: HTTP Error 403: Forbidden",
    "encontrados": 3
   },
   {
@@ -31,7 +36,8 @@
    "ok": true,
    "url": "https://www.hacesfalta.org/oportunidades/remuneradas/",
    "revisadas": 72,
-   "encontrados": 0
+   "encontrados": 0,
+   "ultimoOk": "2026-12-26T18:09:37+00:00"
   }
  ],
  "items": [
