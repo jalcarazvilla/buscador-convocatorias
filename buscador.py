@@ -557,21 +557,29 @@ def buscar():
                ("Hacesfalta (talleres y mayores)", hacesfalta, "https://www.hacesfalta.org/oportunidades/remuneradas/")]
     items, estado = {}, []
     try:
-        previos = json.loads(SALIDA.read_text("utf-8"))["items"]
+        anterior = json.loads(SALIDA.read_text("utf-8"))
+        previos = anterior["items"]
+        ultimo_ok = {f["nombre"]: f.get("ultimoOk") or anterior["revisado"] for f in anterior["fuentes"]}
     except (OSError, ValueError, KeyError):
-        previos = []
+        previos, ultimo_ok = [], {}
+    ahora = dt.datetime.now(dt.timezone.utc)
 
     def una(f):
         try:
             return f[1](cache)
         except Exception as e:
             print("  fallo en", f[0], e, file=sys.stderr)
-            # si una web no responde, se conserva lo que tenía la última vez
-            return [i for i in previos if f[0].startswith(i["fuente"])], {"nombre": f[0], "ok": False, "url": f[2], "error": "No ha respondido"}
+            # si una web no responde, se conserva lo último que dio, como mucho 5 días
+            ult = ultimo_ok.get(f[0], "")
+            vale = ult >= (ahora - dt.timedelta(5)).isoformat()
+            return [i for i in previos if vale and f[0].startswith(i["fuente"])], {
+                "nombre": f[0], "ok": False, "url": f[2], "ultimoOk": ult, "error": "No ha respondido", "detalle": f"{type(e).__name__}: {e}"[:120]}
     with ThreadPoolExecutor(len(fuentes)) as ex:
         for its, est in ex.map(una, fuentes):
             its = [i for i in its if vigente(i)]
             est["encontrados"] = len(its)
+            if est["ok"]:
+                est["ultimoOk"] = ahora.isoformat(timespec="seconds")
             estado.append(est)
             for i in its:
                 items.setdefault(i["id"], i)
