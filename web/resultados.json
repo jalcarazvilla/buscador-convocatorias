@@ -1,5 +1,5 @@
 {
- "revisado": "2026-12-26T17:38:56+00:00",
+ "revisado": "2026-12-26T18:07:09+00:00",
  "fuentes": [
   {
    "nombre": "BOE",
@@ -21,9 +21,9 @@
   },
   {
    "nombre": "Colejobs (colegios)",
-   "ok": true,
+   "ok": false,
    "url": "https://www.colejobs.es/ofertas-de-empleo/",
-   "revisadas": 71,
+   "error": "No ha respondido",
    "encontrados": 3
   },
   {
