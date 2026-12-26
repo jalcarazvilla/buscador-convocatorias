@@ -1,0 +1,44 @@
+name: Buscar y publicar
+on:
+  schedule:
+    - cron: "17 6,8,11,14,17,20 * * *"   # hora UTC: varias veces al día
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.web.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Buscar convocatorias
+        run: python buscador.py
+        env:
+          TZ: Europe/Madrid
+      - name: Guardar lo encontrado
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cache.json web/resultados.json
+          git diff --cached --quiet || git commit -m "Actualiza convocatorias"
+          git push || (git pull --rebase && git push)
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: web
+      - id: web
+        uses: actions/deploy-pages@v5
