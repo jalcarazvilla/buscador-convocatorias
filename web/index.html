@@ -206,13 +206,15 @@ function pinta() {
   if (!h) h = !S.datos ? `<div class="vacio"><b>Aún no has buscado</b>Toca «Buscar convocatorias» para empezar.</div>`
     : S.zona === "madrid" && todos.length ? `<div class="vacio"><b>Nada en Madrid con estos filtros</b>Prueba con «Toda España» o activa los puestos afines.</div>`
     : `<div class="vacio"><b>Nada con estos filtros</b>Prueba con «Todas» o vuelve a mirar en unos días.</div>`;
+  const cole = (S.datos?.fuentes || []).find(f => f.nombre.startsWith("Colejobs"));
+  if (S.cat === "colegios" && cole && !cole.ok) h = `<div class="enlaces" style="margin-top:18px"><a href="https://www.colejobs.es/ofertas-de-empleo/${S.zona === "madrid" ? "madrid/" : ""}" target="_blank" rel="noopener">Abrir Colejobs<small>Es la web con más ofertas de colegios y no deja que la app la consulte. Tócala para ver las de hoy.</small></a></div>` + h;
   $("#lista").innerHTML = h;
   // las guardadas se actualizan con lo último que se sepa de ellas
   for (const i of S.datos?.items || []) if (S.guardadas[i.id]) S.guardadas[i.id] = i;
   const gu = Object.values(S.guardadas).sort((a, b) => (a.cierre || "9").localeCompare(b.cierre || "9")), de = Object.values(S.descartadas);
   $("#guardadas").innerHTML = `<h2>Guardadas <span>${gu.length}</span></h2>` + (gu.map(i => ficha(i, "guardadas")).join("") || `<div class="vacio"><b>No has guardado ninguna</b>Toca la estrella de una convocatoria para tenerla aquí.</div>`);
   $("#descartadas").innerHTML = de.length ? `<details><summary>No me interesan (${de.length})</summary>${de.map(i => ficha(i, "descartadas")).join("")}</details>` : "";
-  $("#fuentes").innerHTML = (S.datos?.fuentes || []).map(f => `<li class="${f.ok ? "" : "mal"}">${esc(f.nombre)}<small>${f.ok ? `${f.encontrados} de tu perfil${f.error ? ". " + esc(f.error) : ""}` : "No ha respondido en la última búsqueda"}</small></li>`).join("") || "<li>Aún no has buscado</li>";
+  $("#fuentes").innerHTML = (S.datos?.fuentes || []).map(f => `<li class="${f.ok ? "" : "mal"}">${esc(f.nombre)}<small>${f.ok ? `${f.encontrados} de tu perfil${f.error ? ". " + esc(f.error) : ""}` : `No ha dejado consultarla. ${f.encontrados ? "Se muestra lo último que se vio." : "Ábrela desde «Míralas tú también»."}`}</small></li>`).join("") || "<li>Aún no has buscado</li>";
 }
 
 function hace() {
@@ -242,7 +244,7 @@ async function buscar() {
     for (const k of Object.keys(antes).slice(-600)) S.vistos[k] = 1;
     S.datos = d; guardar(); pinta();
     const n = nuevos.size, caidas = d.fuentes.filter(f => !f.ok).length;
-    estado((primera ? `${d.items.length} convocatorias encontradas` : n ? `${n} ${n === 1 ? "nueva" : "nuevas"} desde la última vez` : "No hay nada nuevo desde la última vez") + ". " + hace() + "." + (caidas ? ` ${caidas} ${caidas === 1 ? "web no ha respondido" : "webs no han respondido"}.` : ""));
+    estado((primera ? `${d.items.length} convocatorias encontradas` : n ? `${n} ${n === 1 ? "nueva" : "nuevas"} desde la última vez` : "No hay nada nuevo desde la última vez") + ". " + hace() + "." + (caidas ? ` ${caidas} ${caidas === 1 ? "web no se ha podido consultar" : "webs no se han podido consultar"}.` : ""));
   } catch (e) {
     estado(navigator.onLine === false ? "No tienes conexión. Te enseño lo último que se encontró." : "No se ha podido buscar. Inténtalo otra vez en un momento.", true);
   }
