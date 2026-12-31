@@ -1,27 +1,26 @@
 {
- "revisado": "2026-12-31T14:29:30+00:00",
+ "revisado": "2026-12-31T22:39:26+00:00",
  "fuentes": [
   {
    "nombre": "BOE",
    "ok": true,
    "url": "https://www.boe.es/",
    "encontrados": 8,
-   "ultimoOk": "2026-12-31T14:28:16+00:00"
+   "ultimoOk": "2026-12-31T22:39:18+00:00"
   },
   {
    "nombre": "BOCM",
    "ok": true,
    "url": "https://www.bocm.es/",
    "encontrados": 1,
-   "error": "3 día(s) sin leer; se reintenta en la próxima búsqueda",
-   "ultimoOk": "2026-12-31T14:28:16+00:00"
+   "ultimoOk": "2026-12-31T22:39:18+00:00"
   },
   {
    "nombre": "Canal Oposiciones",
    "ok": true,
    "url": "https://www.canaloposiciones.com/ultimas_oposiciones/",
    "encontrados": 5,
-   "ultimoOk": "2026-12-31T14:28:16+00:00"
+   "ultimoOk": "2026-12-31T22:39:18+00:00"
   },
   {
    "nombre": "Colejobs (colegios)",
@@ -30,7 +29,7 @@
    "ultimoOk": "2026-12-26T18:07:09+00:00",
    "error": "No ha respondido",
    "detalle": "HTTPError: HTTP Error 403: Forbidden",
-   "encontrados": 3
+   "encontrados": 0
   },
   {
    "nombre": "Hacesfalta (talleres y mayores)",
@@ -38,7 +37,7 @@
    "url": "https://www.hacesfalta.org/oportunidades/remuneradas/",
    "revisadas": 72,
    "encontrados": 0,
-   "ultimoOk": "2026-12-31T14:28:16+00:00"
+   "ultimoOk": "2026-12-31T22:39:18+00:00"
   }
  ],
  "items": [
@@ -138,24 +137,6 @@
    "lengua": ""
   },
   {
-   "id": "cole:n4724qDjmKgG8R29YsIJF",
-   "titulo": "Docente de plástica de eso/bto",
-   "resumen": "COMPLETA · TEMPORAL",
-   "entidad": "COLEGIOS RC",
-   "lugar": "Pozuelo de Alarcón, Madrid",
-   "madrid": true,
-   "categoria": "colegios",
-   "afinidad": "directa",
-   "fuente": "Colejobs",
-   "url": "https://www.colejobs.es/ofertas-de-empleo/docente-de-plastica-de-eso-bto-n4724qDjmKgG8R29YsIJF/",
-   "publicado": "2026-12-21",
-   "plazo": "",
-   "cierre": "",
-   "nota": "",
-   "abierta": true,
-   "lengua": ""
-  },
-  {
    "id": "BOE:BOE-A-2026-26607",
    "titulo": "Una plaza de Agente de Patrimonio Histórico",
    "resumen": "Resolución de 14 de diciembre de 2026, del Consejo Insular de Menorca (Illes Balears), referente a la convocatoria para proveer varias plazas",
@@ -193,42 +174,6 @@
    "pendienteBoe": true,
    "prevista": false,
    "nota": "",
-   "lengua": ""
-  },
-  {
-   "id": "cole:n2901LE9WmuqcuZIbdk52",
-   "titulo": "Profesor geografía e historia",
-   "resumen": "Parcial 83% · Sustitución",
-   "entidad": "Colegio Concertado",
-   "lugar": "Madrid",
-   "madrid": true,
-   "categoria": "colegios",
-   "afinidad": "afin",
-   "fuente": "Colejobs",
-   "url": "https://www.colejobs.es/ofertas-de-empleo/profesor-geografia-e-historia-n2901LE9WmuqcuZIbdk52/",
-   "publicado": "2026-12-14",
-   "plazo": "",
-   "cierre": "",
-   "nota": "",
-   "abierta": true,
-   "lengua": ""
-  },
-  {
-   "id": "cole:n4805KfVJmUFxiSSB4fix",
-   "titulo": "Profesor/a de historia y filosofía (sustitución)",
-   "resumen": "Completa · Temporal",
-   "entidad": "Inspired Education Group",
-   "lugar": "Alcobendas, Madrid",
-   "madrid": true,
-   "categoria": "colegios",
-   "afinidad": "afin",
-   "fuente": "Colejobs",
-   "url": "https://www.colejobs.es/ofertas-de-empleo/profesor-a-de-historia-y-filosofia-sustitucion-n4805KfVJmUFxiSSB4fix/",
-   "publicado": "2026-12-11",
-   "plazo": "",
-   "cierre": "",
-   "nota": "",
-   "abierta": true,
    "lengua": ""
   },
   {
